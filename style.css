@@ -1,0 +1,179 @@
+h2{
+    text-align : center
+}
+html, body{
+    height: 100%;
+}
+body{
+    font-family: sans-serif;
+    font-size: 1.2rem;
+    background-image: url("./bg-top.svg"), url("./bg-bottom.svg");
+    background-repeat: no-repeat, no-repeat;
+    background-position: right top, left bottom;
+    background-size: 200px;
+
+}
+.ts{
+    height : 10vh;
+    width : 20vw;
+    background-color: white;
+    margin : auto;
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+}
+/* This code is for changing the content by anually and Monthly by HTML and CSS*/
+.ts:has(input[type="checkbox"]) ~ .main {
+    display: flex;
+}
+
+.ts:has(input[type="checkbox"]) ~ .main2 {
+    display: none;
+}
+
+.ts:has(input[type="checkbox"]:checked) ~ .main {
+    display: none;
+}
+
+.ts:has(input[type="checkbox"]:checked) ~ .main2 {
+    display: flex;
+}
+/* ------------------------------------------------ */
+
+.main, .main2{
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;   
+}
+.plan{
+    width : 20vw;
+    height: 60vh;
+    padding : 30px;
+    background-color: white;
+    border-radius: 10px;
+    text-align: center;
+    line-height: 3rem;
+    font-size: 1.2rem;
+    box-shadow: 0.4px 0.4px 0.001px black;
+    cursor: pointer;
+}
+.plan:hover{
+    background: linear-gradient(to right, hsl(236, 72%, 79%), hsl(237, 63%, 64%));
+}
+.plan:hover .bot{
+    background: white;
+    color : hsl(233, 13%, 49%);
+}
+.price {
+    display: flex;
+    align-items: center;
+    justify-content: center; 
+    font-size: 3rem; 
+    font-weight: bold;
+}
+
+.dollor {
+    font-size: 1.3rem; 
+    margin-right: 5px; 
+}
+button{
+    height : 3rem;
+    width : 100%;
+    border-radius: 10px;
+    border : none;
+    color : white;
+    background: linear-gradient(to right, hsl(236, 72%, 79%), hsl(237, 63%, 64%))
+}
+.plan:hover{
+    transform: scale(1.1);
+    transition: all 0.2s ease-in-out;
+    color : white;
+}
+
+.switch {
+    width: 50px;
+    height: 25px;
+    background: linear-gradient(to right, hsl(236, 72%, 79%), hsl(237, 63%, 64%));
+    border-radius: 50px;
+    display: flex;
+    align-items: center;
+    padding: 4px;
+    cursor: pointer;
+}
+
+.switch input {
+    display: none;
+    cursor: pointer;
+}
+
+.switch .slider {
+    width: 20px;
+    height: 20px;
+    background: white;
+    border-radius: 50%;
+    transition: 0.3s ease-in-out;
+}
+
+.switch input:checked + .slider {
+    transform: translateX(30px);
+}
+
+@media (min-width: 768px) and (max-width: 1024px){
+    .main, .main2{
+        display : flex;
+        flex-direction: column;
+    }
+    .plan{
+        width : 50%;
+        height : 35vh;
+        padding : 50px;
+        margin : auto;
+    }
+    .ts{
+        width : 220px;
+    }
+    .switch {
+        width: 40px;
+        height: 20px;
+        padding: 2px;
+    }
+    
+    .switch .slider {
+        width: 16px;
+        height: 16px;
+    }
+    
+    .switch input:checked + .slider {
+        transform: translateX(20px);
+    }
+}
+@media (max-width: 767px) {
+    .main, .main2{
+        display : flex;
+        flex-direction: column;
+    }
+    .plan{
+        width : 50%;
+        height : 55vh;
+        padding : 50px;
+        margin : auto;
+    }
+    .ts{
+        width : 220px;
+    }
+    .switch {
+        width: 40px;
+        height: 20px;
+        padding: 2px;
+    }
+    
+    .switch .slider {
+        width: 16px;
+        height: 16px;
+    }
+    
+    .switch input:checked + .slider {
+        transform: translateX(20px);
+    }
+}
